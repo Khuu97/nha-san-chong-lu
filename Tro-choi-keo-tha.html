@@ -34,7 +34,7 @@ main{flex:1;min-height:0;position:relative}
 #home h1{margin:0;font-size:3rem;color:var(--red);line-height:1;letter-spacing:.04em}
 #home h1::after{content:"";display:block;width:5rem;height:4px;border-radius:2px;background:var(--gold);margin:.9rem auto 0}
 #home p{margin:0;font-size:1.25rem;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,21rem));gap:1.3rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,23rem));gap:1.3rem}
 .gcard{border:2px solid var(--line);border-radius:22px;padding:1.3rem 1.4rem;text-align:left;display:flex;flex-direction:column;gap:.55rem;box-shadow:var(--shadow);min-height:11rem;background:linear-gradient(180deg,#FFFDF7,var(--paper));transition:transform .15s,box-shadow .15s}
 .gcard:hover{transform:translateY(-2px);box-shadow:0 2px 3px rgba(43,33,24,.1),0 14px 30px rgba(43,33,24,.16)}
 .gcard .ic{width:3.6rem;height:3.6rem;border-radius:50%;background:linear-gradient(135deg,#B83027,var(--red2));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(168,35,28,.35)}
@@ -225,7 +225,7 @@ var toastTimer=null;
 function toast(msg,kind){var t=$('#toast');t.textContent=msg;t.className=kind||'';t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true;},2600);}
 
 /* ================= DANH SACH TRO CHOI ================= */
-var GAMES=[{"key": "co-so", "kind": "doc", "tag": "Luyện tập · 2 phút", "title": "Xếp thẻ về đúng chỗ", "desc": "Bốn làng lần lượt kéo thẻ vào ba cột: điều kiện tự nhiên, cơ sở xã hội, đời sống vật chất. Có thẻ nhiễu, bấm Kiểm tra.", "icon": "table"}, {"key": "nha-san", "kind": "doc", "tag": "Củng cố · Đời sống vật chất", "title": "Đọc vị nếp nhà ven sông", "desc": "Kéo thẻ vào bảng: mỗi nét sinh hoạt giúp gì cho cư dân. Có thẻ nhiễu, bấm Kiểm tra.", "icon": "boat"}, {"key": "tham-tu", "kind": "ev", "tag": "Mở rộng · Dùng bằng chứng", "title": "Thám tử nhà sàn", "desc": "Vì sao cư dân Văn Lang – Âu Lạc ở nhà sàn? Mở từng hồ sơ, gom chứng cứ. Có hồ sơ nhiễu, có gợi ý.", "icon": "folder"}];
+var GAMES=[{"key": "co-so", "kind": "doc", "tag": "Luyện tập · 2 phút", "title": "Xếp thẻ về đúng chỗ", "desc": "Bốn làng lần lượt kéo thẻ vào ba cột: điều kiện tự nhiên, cơ sở xã hội, đời sống vật chất. Có thẻ nhiễu, bấm Kiểm tra.", "icon": "table"}, {"key": "nha-san", "kind": "doc", "tag": "Củng cố · Đời sống vật chất", "title": "Đọc vị nếp nhà ven sông", "desc": "Kéo thẻ vào bảng: mỗi nét sinh hoạt giúp gì cho cư dân. Có thẻ nhiễu, bấm Kiểm tra.", "icon": "boat"}];
 var ICONS={
  drum:'<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFF7EA" stroke-width="2.2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v4c0 2 2 3 3 4l-1 6h12l-1-6c1-1 3-2 3-4V6"/></svg>',
  loupe:'<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFF7EA" stroke-width="2.2"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg>',
@@ -377,7 +377,7 @@ function bindDrag(d){
 
 
 /* ================= CHUNG CU (tham tu, phan quyet) ================= */
-var EVS={"tham-tu": {"title": "THÁM TỬ NHÀ SÀN", "sub": "Mở hồ sơ, gom chứng cứ, giải thích", "kicker": "Câu hỏi cần giải", "img": "nhasan", "claim": "Vì sao ở vùng ven sông, <b>nhà sàn</b> là chỗ ở hợp lí đối với cư dân Văn Lang – Âu Lạc?", "flip": true, "need": 3, "files": [{"img": "bando", "t": "Cư dân sống ở lưu vực các sông lớn", "ok": 1, "why": "Sống gần sông thì phải tính đến nước dâng."}, {"t": "SGK: khí hậu nhiệt đới ẩm gió mùa", "ok": 1, "why": "Nâng sàn giúp chỗ ở bớt ẩm."}, {"t": "SGK: thiên nhiên thường gây hạn hán, lũ lụt", "ok": 1, "why": "Lũ lụt là thách thức cần ứng phó."}, {"img": "trong", "t": "Hình nhà mái cong, sàn cao trên trống đồng Hoàng Hạ", "ok": 1, "why": "Tư liệu hiện vật cho biết kiểu nhà thời đó."}, {"t": "SGK: nhà sàn làm bằng gỗ, tre, nứa, lá", "ok": 1, "why": "Vật liệu sẵn có nên dễ dựng."}, {"t": "Khoáng sản có đồng, sắt, thiếc, chì", "ok": 0, "why": "Đúng, nhưng không giải thích vì sao ở nhà sàn."}, {"t": "Mô hình của lớp còn khô khi nước dâng", "ok": 0, "why": "Chỉ là mô phỏng, không phải bằng chứng lịch sử."}, {"t": "Cư dân chủ yếu xây nhà gạch sát đất", "ok": 0, "why": "Sai với SGK."}], "hints": ["Tìm hồ sơ nói về nước, độ ẩm, vật liệu và hình ảnh ngôi nhà.", "Mô phỏng hôm nay có chứng minh được việc người xưa đã làm không? Cần ít nhất 3 chứng cứ đúng."], "end": ["ĐÃ CÓ LỜI GIẢI THÍCH!", "Sống ven sông, khí hậu ẩm, hay lũ; vật liệu gỗ, tre, nứa, lá sẵn có.", "Thích ứng với ẩm, lũ là một cách giải thích hợp lí, không phải nguyên nhân duy nhất: SGK cho biết miền núi cũng ở nhà sàn."]}};
+var EVS={};
 var ev=null;
 function startEv(key){var G=EVS[key];ev={key:key,G:G,open:{},sel:{},lock:{},bad:{},stance:null,wrongSt:null,hint:0,checks:0,done:false,order:shuffle(G.files.map(function(f,i){return i;}))};show('ev',G.title,G.sub);renderEv();}
 function evReady(){return !ev.G.stances||ev.stance===ev.G.right;}
