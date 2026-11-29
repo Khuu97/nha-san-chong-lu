@@ -38,12 +38,40 @@ const river=new THREE.Mesh(new THREE.PlaneGeometry(40,40,150,150),new THREE.Mesh
 river.rotation.x=-Math.PI/2;river.position.y=G0-.09;S.add(river);
 // bến thuyền gỗ
 const dock=new THREE.Group();dock.position.set(-3.1,G0,1.15);S.add(dock);
-const boats=[];
+const boats=[],moorings=[];
+const ropeMaterial=new THREE.MeshLambertMaterial({color:0x9b713e});
+const ropeGeometry=new THREE.CylinderGeometry(.006,.006,1,8);
+const ropeUp=new THREE.Vector3(0,1,0);
+function createMooring(boat,pier,sign){
+ const anchor=new THREE.Vector3(...(sign<0?[.425,.134,-.645]:[.375,.14,.687]));
+ const bow=new THREE.Vector3(.25,.025,sign*.58);
+ const segments=Array.from({length:12},()=>{
+  const segment=new THREE.Mesh(ropeGeometry,ropeMaterial);S.add(segment);return segment;
+ });
+ moorings.push({boat,pier,anchor,bow,segments});
+}
+function updateMoorings(){
+ for(const {boat,pier,anchor,bow,segments} of moorings){
+  const a=pier.localToWorld(anchor.clone()),b=boat.localToWorld(bow.clone());
+  const mid=a.clone().lerp(b,.5);
+  mid.y-=Math.min(.035,a.distanceTo(b)*.12);
+  const curve=new THREE.QuadraticBezierCurve3(a,mid,b);
+  let previous=a;
+  for(let i=0;i<segments.length;i++){
+   const next=curve.getPoint((i+1)/segments.length),segment=segments[i];
+   const direction=next.clone().sub(previous);
+   segment.position.copy(previous).lerp(next,.5);
+   segment.scale.y=direction.length()+.001;
+   segment.quaternion.setFromUnitVectors(ropeUp,direction.normalize());
+   previous=next;
+  }
+ }
+}
 nap('canh-thuyen.glb',false,(g,m)=>{
  g.scale.setScalar(.9);dock.add(g);
  const sections=splitMesh(m,(x,y,z)=>x<.34&&Math.abs(z)>.42?(z<0?'boatA':'boatB'):'dock');
  for(const [key,mesh] of Object.entries(sections)){
-  if(key!=='dock')boats.push(mesh);
+  if(key!=='dock'){boats.push(mesh);createMooring(mesh,sections.dock,key==='boatA'?-1:1);}
  }
 });
 // ruộng lúa bên phải
@@ -161,4 +189,4 @@ let t=0,cur='ngang';const ck=new THREE.Clock(),zero=[0,0,0];
   }
  }
  for(const c of swayers){c.position.x+=dt*.25;if(c.position.x>38)c.position.x=-38;}
- ctl.update();S.updateMatrixWorld();placeNote();R.render(S,C);})();
+ ctl.update();S.updateMatrixWorld();updateMoorings();placeNote();R.render(S,C);})();
