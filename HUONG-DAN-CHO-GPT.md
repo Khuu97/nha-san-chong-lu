@@ -24,7 +24,7 @@ Triển khai: đẩy lên nhánh `main` thì Vercel tự cập nhật tại http
 ## 3. Quy tắc bắt buộc
 1. Mỗi trang là **một file HTML**, chạy được không cần mạng (không dùng CDN, không Google Fonts). three.js đã được đóng gói bằng esbuild.
 2. Chạy được trên **điện thoại cảm ứng** và máy tính lớp (nhẹ: không đổ bóng nặng, giới hạn pixelRatio ≤ 2).
-3. Giữ nguyên các tính năng đang có: bấm vào bộ phận thì nhấc lên và hiện thông tin (mái, vách, sàn, cột, đồ dùng); nút **Tháo rời / Lắp lại / Góc nhìn ban đầu / Toàn màn hình**; thanh trượt nước lũ; hash `#ex`, `#water`, `#far` (dùng để chụp ảnh cho PPT).
+3. Giữ nguyên các tính năng đang có: chạm vào bộ phận thì tô sáng và hiện ghi chú ngay trên nhà (không nhấc bộ phận, không có hàng nút chọn bộ phận); nút **Tách ngang / Tách đứng / Lắp lại / Góc nhìn ban đầu / Toàn màn hình**; chỉ có **một** nhà sàn; thanh trượt nước lũ; hash `#ex`, `#exdung`, `#water`, `#far`.
 4. Nội dung thông tin từng bộ phận nằm trong hằng `INFO` ở `main.js`. Chỉ sửa khi có nguồn SGK; kích thước là ước lượng ("mô phỏng, tỉ lệ ước lượng").
 5. Không thêm dữ liệu cá nhân, không gọi dịch vụ bên ngoài, không đổi tên miền.
 6. Sau mỗi thay đổi: chạy `npm run build`, mở thử bằng một server tĩnh (`npx serve .` hoặc `python -m http.server`), kiểm tra: tải được GLB, bấm từng bộ phận, tháo rời, kéo thanh nước, xoay bằng cảm ứng. Báo cáo ngắn gọn đã kiểm tra gì.
@@ -35,9 +35,7 @@ Triển khai: đẩy lên nhánh `main` thì Vercel tự cập nhật tại http
 - Nút **"Mô hình 2: mái cong"** ở `index.html` và nút quay lại trang kia ở `mai-cong.html` phải bấm mở được ngay.
 - Kiểm tra `phieu.html` trên điện thoại: nhập, tải lại trang vẫn còn dữ liệu, "Sao chép kết quả" hoạt động.
 
-**B. Làm đẹp cảnh làng (nếu còn thời gian)**
-- Thêm chi tiết bối cảnh quanh nhà: đàn trâu, người gánh, cổng làng, cây đa, bầu trời có mây trôi. Giữ màu nhà: mái (176,122,58), vách (196,154,86), sàn (128,86,46), cột (98,64,36), đồ dùng (170,128,70).
-- Có chế độ "chất lượng thấp" cho máy yếu (tắt cỏ, giảm số bản sao nhà).
+**B. Cảnh vật:** địa hình sông, bến thuyền, đồi, núi nằm ở `canh-*.glb`, tạo bằng `tools/canh.py`.
 
 **C. Thêm 3 câu hỏi quan sát** (hiện ở góc trang, bật/tắt được) để học sinh vừa xoay mô hình vừa trả lời:
 1. Sàn nhà cao hơn mặt đất để làm gì?
