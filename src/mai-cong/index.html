@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhà sàn mái cong – mô hình 3D phỏng dựng</title>
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:#233527;color:#EEDDAD;display:flex;flex-direction:column;height:100vh}
+header{padding:10px 14px}h1{margin:0;font-size:21px}header p{margin:2px 0 0;font-size:14px;color:#FFB651}
+#v{flex:1;position:relative;min-height:300px;background:#cfe3ef}#v canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#233527;font-size:18px}
+.bar{padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#1b2a1f}
+button{font:inherit;font-size:15px;padding:9px 12px;border:0;border-radius:8px;background:#EEDDAD;color:#233527;font-weight:600;min-height:44px}
+button.on{background:#FFB651}#info{padding:8px 14px;min-height:52px;background:#2c4232;font-size:16px}
+label{font-size:15px}input[type=range]{width:180px;vertical-align:middle}a{color:#FFB651}</style></head><body>
+<header><h1>Nhà sàn mái cong – mô hình 3D phỏng dựng</h1><p>Mô hình phỏng dựng bằng AI theo dáng nhà trên hoa văn trống đồng; màu, cảnh vật là minh họa. Chạm vào bộ phận để tách ra và xem giải thích. <a href="index.html">Mô hình 1</a></p></header>
+<div id="v"><div id="load">Đang tải mô hình…</div></div>
+<div id="info">Chạm vào một bộ phận của nhà sàn để xem giải thích.</div>
+<div class="bar"><button data-p="mai">Mái</button><button data-p="vach">Vách</button><button data-p="san">Sàn</button><button data-p="cot">Cột, thang</button><button data-p="dodung">Đồ dùng</button></div>
+<div class="bar"><button id="ex">Tháo rời</button><button id="as">Lắp lại</button><button id="home">Góc nhìn ban đầu</button><button id="fs">Toàn màn hình</button>
+<label>Nước dâng <input id="w" type="range" min="0" max="30" value="0"></label><span id="wl">Chưa có nước</span></div>
+<script>/*BUNDLE*/</script></body></html>
