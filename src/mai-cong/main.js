@@ -31,13 +31,14 @@ const gGeo=new THREE.PlaneGeometry(30,30,60,60);gGeo.rotateX(-Math.PI/2);
  gGeo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));gGeo.computeVertexNormals();}
 S.add(new THREE.Mesh(gGeo,new THREE.MeshLambertMaterial({vertexColors:true})));
 // sông bên trái
-const river=new THREE.Mesh(new THREE.PlaneGeometry(3.2,30,16,60),new THREE.MeshPhongMaterial({color:0x9a6e48,specular:0x8899aa,shininess:90,flatShading:true}));
+const river=new THREE.Mesh(new THREE.PlaneGeometry(3.2,30,16,60),new THREE.MeshPhongMaterial({color:0x9c7650,specular:0x8899aa,shininess:90,flatShading:true}));
+{const pp=river.geometry.attributes.position;for(let i=0;i<pp.count;i++){const y=pp.getY(i);pp.setX(i,pp.getX(i)*(1+.15*Math.sin(y*.45+1))+Math.sin(y*.32)*.7);}pp.needsUpdate=true;}
 river.rotation.x=-Math.PI/2;river.position.set(-3.4,G0+.04,0);S.add(river);
 const bank=new THREE.Mesh(new THREE.PlaneGeometry(.5,30),L(0x8c7350));bank.rotation.x=-Math.PI/2;bank.position.set(-1.75,G0+.003,0);S.add(bank);
 // thuyền độc mộc
 const boat=new THREE.Group();{const hull=new THREE.Mesh(new THREE.SphereGeometry(1,20,10,0,Math.PI*2,Math.PI/2,Math.PI/2),new THREE.MeshLambertMaterial({color:0x5e3f22,side:THREE.DoubleSide}));
  hull.scale.set(.6,.09,.12);boat.add(hull);const inner=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.18),L(0x3d2814));inner.rotation.x=-Math.PI/2;inner.position.y=-.005;boat.add(inner);
- boat.position.set(-2.4,G0+.05,1.0);boat.rotation.y=.4;S.add(boat);}
+ boat.position.set(-3.75,G0+.05,1.0);boat.rotation.y=.4;S.add(boat);}
 // ruộng lúa bên phải
 {const n=1400,geo=new THREE.ConeGeometry(.018,.16,4);geo.translate(0,.08,0);const m=new THREE.InstancedMesh(geo,L(0x7fae3c),n);const o=new THREE.Object3D();
  for(let i=0;i<n;i++){const r=i%35,c=Math.floor(i/35);o.position.set(2.2+c*.09+rnd(-.01,.01),G0+.03,-1.6+r*.11+rnd(-.01,.01));o.rotation.set(rnd(-.2,.2),rnd(0,6),rnd(-.2,.2));o.scale.setScalar(rnd(.8,1.2));o.updateMatrix();m.setMatrixAt(i,o.matrix);}S.add(m);
@@ -48,7 +49,7 @@ function bamboo(x,z,k){const g=new THREE.Group();const st=L(0x7d9a3a),lf=L(0x4f7
   s.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r);s.rotation.set(rnd(-.12,.12),0,rnd(-.18,.18));g.add(s);
   for(let j=0;j<14;j++){const l=new THREE.Mesh(new THREE.ConeGeometry(rnd(.04,.07),rnd(.3,.45),4),lf);l.position.set(s.position.x+rnd(-.35,.35),h*rnd(.5,1.02),s.position.z+rnd(-.35,.35));l.rotation.set(Math.PI/2+rnd(-.6,.6),rnd(0,6),rnd(-.9,.9));g.add(l);}}
  g.position.set(x,G0,z);S.add(g);}
-bamboo(-1.6,-2.2,10);bamboo(-1.5,2.6,8);bamboo(2.0,-3.0,9);bamboo(-0.6,-3.6,7);bamboo(1.2,3.4,8);
+// đã bỏ các cụm tre theo yêu cầu
 // đồi núi xa
 for(let i=0;i<14;i++){const a=i/14*Math.PI*2+rnd(-.1,.1),d=rnd(11,14),h=rnd(1.5,3.2);const m=new THREE.Mesh(new THREE.ConeGeometry(rnd(2,3.5),h,7),L(new THREE.Color().setHSL(.3,.35,rnd(.28,.36))));
  m.position.set(Math.cos(a)*d,G0+h/2-.2,Math.sin(a)*d);S.add(m);}
