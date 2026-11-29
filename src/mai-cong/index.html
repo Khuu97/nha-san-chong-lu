@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhà sàn mái cong – mô hình 3D phỏng dựng</title>
-<style>*{box-sizing:border-box}body{margin:0;font:17px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:#233527;color:#EEDDAD;display:flex;flex-direction:column;height:100vh}
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:#233527;color:#EEDDAD;display:flex;flex-direction:column;height:100dvh}
 header{padding:10px 14px}h1{margin:0;font-size:21px}
 #v{flex:1;position:relative;min-height:300px;background:#cfe3ef}#v canvas{display:block;width:100%;height:100%;touch-action:none}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#233527;font-size:18px}
@@ -7,12 +7,19 @@ header{padding:10px 14px}h1{margin:0;font-size:21px}
 button{font:inherit;font-size:15px;padding:9px 12px;border:0;border-radius:8px;background:#EEDDAD;color:#233527;font-weight:600;min-height:44px}
 button.on{background:#FFB651}
 label{font-size:15px}
-#v{overflow:hidden}#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#line{stroke:#FFB651;stroke-width:3}
+#v{overflow:hidden;min-height:180px}#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#line{stroke:#FFB651;stroke-width:3}
 #dot{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#FFB651;border:3px solid #fff;pointer-events:none}
 #note{position:absolute;left:0;top:0;width:max-content;max-width:min(340px,78%);padding:10px 44px 12px 14px;background:#fffaf0;color:#233527;border:3px solid #FFB651;border-radius:12px;box-shadow:0 6px 18px #0004;font-size:17px}
-#note b{display:block;font-size:20px;color:#8a4b12;margin-bottom:2px}#note button{position:absolute;right:2px;top:2px;min-height:40px;width:40px;padding:0;background:none;font-size:24px}[hidden]{display:none!important}input[type=range]{width:180px;vertical-align:middle}a{color:#FFB651}</style></head><body>
+#note b{display:block;font-size:20px;color:#8a4b12;margin-bottom:2px}#note button{position:absolute;right:2px;top:2px;min-height:40px;width:40px;padding:0;background:none;font-size:24px}[hidden]{display:none!important}input[type=range]{width:180px;vertical-align:middle}a{color:#FFB651}
+#measure{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:8px 14px;background:#304639;color:#fff;font-size:14px}
+#measure strong{color:#fce3a2}#floodStatus{padding:4px 9px;border-radius:6px;background:#d7e9d8;color:#193c28;font-weight:700}
+#floodStatus[data-level=warning]{background:#ffdc91;color:#623e00}#floodStatus[data-level=danger]{background:#ffd1c6;color:#822b19}
+#measure small{font-size:12px;color:#d9e7d6}#gauge{accent-color:#ffb651}
+@media(max-width:600px){header{padding:6px 10px}h1{font-size:16px}.bar{gap:4px;padding:6px}button{font-size:13px;padding:6px 8px;min-height:36px}#measure{gap:6px 11px;padding:6px 10px;font-size:12px}#measure small{width:100%}input[type=range]{width:120px}}
+</style></head><body>
 <header><h1>Nhà sàn mái cong – mô hình 3D phỏng dựng</h1></header>
 <div id="v"><div id="load">Đang tải mô hình…</div><svg id="lead"><line id="line" style="display:none"/></svg><div id="dot" hidden></div><div id="note" hidden role="status"><button type="button" aria-label="Đóng ghi chú">×</button><b></b><span></span></div></div>
 <div class="bar"><button id="ngang">Tách ngang</button><button id="dung">Tách đứng</button><button id="as">Lắp lại</button><button id="home">Góc nhìn ban đầu</button><button id="fs">Toàn màn hình</button>
-<label>Nước dâng <input id="w" type="range" min="0" max="30" value="0"></label><span id="wl">Chưa có nước</span></div>
+<label>Nước dâng <input id="w" type="range" min="0" max="60" value="0"></label><span id="wl">0 cm</span><label><input id="gauge" type="checkbox" checked> Thước đo</label></div>
+<div id="measure" aria-live="polite"><span>Mực nước: <strong id="waterValue">0 cm</strong></span><span>Độ cao sàn: <strong id="floorValue">—</strong></span><span>Khoảng cách mặt sàn: <strong id="gapValue">—</strong></span><span id="floodStatus">Nước trong lòng sông</span><small>So với mặt đất · Tỉ lệ mô phỏng ước lượng</small></div>
 <script>/*BUNDLE*/</script></body></html>
