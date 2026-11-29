@@ -9,9 +9,10 @@ const INFO={
  dodung:['Đồ dùng','Giỏ, nong, giá phơi cá: đồ đan từ tre, nứa (chi tiết phỏng dựng).']};
 // Độ dời khi tách [x,y,z]; sàn, cột, thang, đồ dùng giữ nguyên chỗ khi tách ngang
 const OFF={ngang:{mai:[-2.05,0,0],vach:[1.65,0,0]},dung:{mai:[0,.8,0],vach:[0,.34,0]}};
-const G0=-.565;
+const G0=-.565, CM=.009, BASE_RIVER=G0-.09, MAX_WATER=60;
+let floorY=null;
 const wrap=document.getElementById('v');
-const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));wrap.appendChild(R.domElement);
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));wrap.prepend(R.domElement);
 R.outputColorSpace=THREE.SRGBColorSpace;
 const S=new THREE.Scene();
 S.fog=new THREE.Fog(0xd3e8f2,14,44);
@@ -34,8 +35,8 @@ function ring(url,list){nap(url,true,(g,m)=>{for(const [x,z,k,ry] of list){const
 ring('canh-doi.glb',[[9.5,-7,2.6,.4],[11,3,2.8,2.1],[-12,3.5,3,1.2],[-12.5,-5.5,2.6,3.4],[-1.5,-12,2.8,5],[8,12,3.2,.9],[-8,12,3,4.2]]);
 ring('canh-nui.glb',[[3,-19,6,.2],[13.5,-14,5.5,1.9],[-14,-15,6.5,4],[-20,-2,6,.8],[19,-3,6.5,2.7],[17,11,5.5,5.1],[-17,12,6,3],[-2,21,6,1.4]]);
 // sông (mặt nước phẳng, địa hình tự che phần bờ)
-const river=new THREE.Mesh(new THREE.PlaneGeometry(40,40,150,150),new THREE.MeshPhongMaterial({color:0x238cc9,specular:0xcfeaff,shininess:70,flatShading:true,transparent:true,opacity:.9}));
-river.rotation.x=-Math.PI/2;river.position.y=G0-.09;S.add(river);
+const river=new THREE.Mesh(new THREE.PlaneGeometry(40,40,100,100),new THREE.MeshPhongMaterial({color:0x238cc9,specular:0xcfeaff,shininess:70,flatShading:true,transparent:true,opacity:.9}));
+river.rotation.x=-Math.PI/2;river.position.y=BASE_RIVER;S.add(river);
 // bến thuyền gỗ
 const dock=new THREE.Group();dock.position.set(-3.1,G0,1.15);S.add(dock);
 const boats=[],moorings=[];
@@ -84,7 +85,25 @@ nap('canh-thuyen.glb',false,(g,m)=>{
  for(let i=0;i<9;i++){const g=new THREE.Group();for(let j=0;j<5;j++){const b=new THREE.Mesh(ge,mm);b.position.set(j*1.1-2.2+rnd(-.3,.3),rnd(-.15,.3),rnd(-.4,.4));b.scale.set(rnd(.8,1.5),rnd(.4,.75),rnd(.6,1));g.add(b);}
   const a=i/9*Math.PI*2;g.position.set(Math.cos(a)*rnd(24,34),rnd(7,13),Math.sin(a)*rnd(24,34));g.rotation.y=-a+Math.PI/2;S.add(g);swayers.push(g);}}
 // nước lũ
-const water=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshPhongMaterial({color:0x238cc9,transparent:true,opacity:.72,shininess:80}));water.rotation.x=-Math.PI/2;water.visible=false;S.add(water);
+// Một mặt nước duy nhất, dùng cùng cao độ cho hình ảnh và mô phỏng.
+const waves=[];
+const rippleGeometry=new THREE.RingGeometry(.85,1,40);
+for(const [x,z] of [[-.6,-.4],[-.3,-.4],[0,-.4],[.3,-.4],[.6,-.4],[-.6,-.1],[.6,-.1],[-.3,.2],[0,.2],[.3,.2],[.6,.2]]){
+ for(let i=0;i<2;i++){
+  const mesh=new THREE.Mesh(rippleGeometry,new THREE.MeshBasicMaterial({color:0xcceef4,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+  mesh.rotation.x=-Math.PI/2;mesh.position.set(x,G0,z);mesh.visible=false;mesh.renderOrder=3;S.add(mesh);
+  waves.push({mesh,phase:i*.5});
+ }
+}
+const ruler=new THREE.Group();ruler.position.set(1.03,G0,.24);ruler.visible=false;S.add(ruler);
+const rulerBar=new THREE.Mesh(new THREE.BoxGeometry(.045,MAX_WATER*CM,.035),L(0xf5e7b7));rulerBar.position.y=MAX_WATER*CM/2;ruler.add(rulerBar);
+for(let cm=0;cm<=MAX_WATER;cm+=5){
+ const tick=new THREE.Mesh(new THREE.BoxGeometry(cm%10===0?.085:.055,.004,.04),L(0x584b33));tick.position.y=cm*CM;ruler.add(tick);
+}
+const marker=new THREE.Mesh(new THREE.BoxGeometry(.14,.012,.05),L(0x1d75af));ruler.add(marker);
+const floorMarker=new THREE.Mesh(new THREE.BoxGeometry(.14,.012,.05),L(0xdf9131));ruler.add(floorMarker);
+floorMarker.visible=false;
+
 // Tách các vùng tam giác tại thời điểm tải, giữ nguyên tệp GLB và tên nút.
 function splitMesh(mesh,classify){
  const geometry=mesh.geometry,p=geometry.attributes.position,index=geometry.index;
@@ -117,6 +136,11 @@ loader.load('nha-mai-cong.glb',g=>{
  function register(o,n){
   if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals();
   o.material=VM(false);o.userData.part=n;(parts[n]=parts[n]||[]).push(o);o.userData.p0=o.position.clone();
+  if(n==='san'){
+   o.geometry.computeBoundingBox();o.updateWorldMatrix(true,false);
+   floorY=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld).max.y;
+   floorMarker.position.y=floorY-G0;floorMarker.visible=true;
+  }
  }
  for(const o of meshes){
   const n=o.name in INFO?o.name:o.parent?.name;
@@ -132,11 +156,11 @@ loader.load('nha-mai-cong.glb',g=>{
    for(const part of splitLooseObjects(o)){
     register(part,n);
     part.updateWorldMatrix(true,false);const box=part.geometry.boundingBox.clone().applyMatrix4(part.matrixWorld);
-    floating.push({mesh:part,bottom:box.min.y,phase:floating.length*1.7});
+    if(box.min.z<.45)floating.push({mesh:part,bottom:box.min.y,phase:floating.length*1.7});
    }
   }else if(n in INFO)register(o,n);
  }
-  S.add(g.scene);document.getElementById('load').style.display='none';home();applyHash();});
+  S.add(g.scene);document.getElementById('load').style.display='none';home();applyHash();sl.oninput();});
 function view(p,t,fit=1.15){const k=Math.max(1,fit/C.aspect);ctl.target.set(...t);C.position.set(...p).sub(ctl.target).multiplyScalar(k).add(ctl.target);ctl.update();}
 function home(){view([2.35,.95,3.05],[-.35,-.12,0]);}
 function size(){const w=wrap.clientWidth,h=wrap.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();}
@@ -167,20 +191,46 @@ document.getElementById('as').onclick=()=>{tach(null);pick(null);home();};
 document.getElementById('home').onclick=home;
 document.getElementById('fs').onclick=()=>{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d);};
 const sl=document.getElementById('w'),wl=document.getElementById('wl');
-sl.oninput=()=>{const cm=+sl.value;water.visible=cm>0;const h=cm/100*0.9;water.position.y=G0+h;river.visible=cm===0;
- wl.textContent=cm?('Nước dâng ~'+cm+' cm (tỉ lệ mô hình)'+(h>0.2?': nước chạm sàn!':': sàn vẫn khô')):'Chưa có nước';};
+const gauge=document.getElementById('gauge'),details=document.getElementById('measure');
+const floodStatus=document.getElementById('floodStatus');
+let floodCM=0;
+sl.oninput=()=>{
+ floodCM=Number(sl.value);
+ river.position.y=floodCM>0?G0+floodCM*CM:BASE_RIVER;
+ river.material.opacity=floodCM>0?.72:.9;
+ ruler.visible=gauge.checked;marker.position.y=floodCM*CM;
+ wl.textContent=floodCM+' cm';
+ document.getElementById('waterValue').textContent=floodCM+' cm';
+ if(floorY===null)return;
+ const floorCM=Math.round((floorY-G0)/CM);
+ const clearance=floorCM-floodCM;
+ document.getElementById('floorValue').textContent='≈ '+floorCM+' cm';
+ document.getElementById('gapValue').textContent=(clearance>=0?'+':'−')+Math.abs(clearance)+' cm';
+ const submerged=river.position.y>=floorY;
+ floodStatus.textContent=submerged?'Nước vượt mặt sàn':clearance<=5?'Nước gần sát sàn':floodCM?'Mặt sàn còn khô':'Nước trong lòng sông';
+ floodStatus.dataset.level=submerged?'danger':clearance<=5?'warning':'normal';
+};
+gauge.onchange=()=>{details.hidden=!gauge.checked;ruler.visible=gauge.checked;};
 function applyHash(){const hs=location.hash;if(hs.includes('ex'))tach(hs.includes('exdung')?'dung':'ngang');
  if(hs.includes('water')){sl.value=24;sl.oninput();}if(hs.includes('far'))view([4.8,2.2,5.6],[-.4,-.15,0]);}
 // đổi kiểu tách: lắp lại xong mới tách theo kiểu mới
+sl.oninput();
 let t=0,cur='ngang';const ck=new THREE.Clock(),zero=[0,0,0];
 (function loop(){requestAnimationFrame(loop);const dt=Math.min(ck.getDelta(),.1),a=1-Math.pow(.001,dt);t+=dt;
  const go=mode&&mode===cur?1:0;ex+=(go-ex)*a;if(ex<.02&&cur!==show)cur=show;
  for(const k in parts)for(const m of parts[k]){const o=OFF[cur][k]||zero;m.position.copy(m.userData.p0);m.position.x+=o[0]*ex;m.position.y+=o[1]*ex;m.position.z+=o[2]*ex;}
  {const p=river.geometry.attributes.position;for(let i=0;i<p.count;i++){p.setZ(i,Math.sin(p.getX(i)*5+t*1.5)*.006+Math.sin(p.getY(i)*3.1-t*2)*.007);}p.needsUpdate=true;}
- const lu=water.visible?Math.max(0,water.position.y-river.position.y):0;
+ const lu=Math.max(0,river.position.y-BASE_RIVER);
+ for(const {mesh,phase} of waves){
+  const progress=(t*.65+phase)%1;
+  mesh.visible=floodCM>0&&river.position.y<floorY;
+  mesh.position.y=river.position.y+.016;
+  mesh.scale.setScalar(.038+progress*.095);
+  mesh.material.opacity=.30*(1-progress);
+ }
  for(const boat of boats)boat.position.y=(lu+Math.sin(t*1.4)*.006)/.9;
  for(const {mesh,bottom,phase} of floating){
-  const lift=water.visible?Math.max(0,water.position.y-bottom-.035):0;
+  const lift=floodCM>0?Math.max(0,river.position.y-bottom-.035):0;
   mesh.position.y+=lift;
   if(lift>0){
    mesh.position.x+=Math.min(lift,.35)*(.45+.06*Math.sin(t*1.2+phase));
