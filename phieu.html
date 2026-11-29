@@ -7,7 +7,7 @@
 header{background:var(--c);color:#fff;padding:14px 16px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:15px;opacity:.9}
 main{max-width:820px;margin:0 auto;padding:12px 14px 90px}
 section{background:#fff;border:1px solid #e3d8d0;border-radius:10px;padding:14px;margin:14px 0}
-h2{margin:0 0 6px;font-size:19px;color:var(--c)}small{color:#666}
+h3{margin:14px 0 0;font-size:17px}h2{margin:0 0 6px;font-size:19px;color:var(--c)}small{color:#666}
 label{display:block;margin:10px 0 3px;font-weight:bold;font-size:16px}
 input,textarea,select{width:100%;font:inherit;padding:8px;border:1px solid #bbb;border-radius:6px;background:#fff}
 textarea{min-height:70px}
@@ -23,46 +23,52 @@ button.g{background:#777}#msg{align-self:center;font-size:15px;color:#2b6b2b}
 <section><div class="row"><div><label>Nhóm</label><input id="nhom"></div><div><label>Lớp</label><input id="lop"></div></div>
 <label>Thành viên và vai (Địa lí–Lịch sử / Vật lí / Toán / Công nghệ)</label><textarea id="tv"></textarea></section>
 
-<section><h2>Phần 1 – Thám tử bằng chứng (Hoạt động 2)</h2><small>Mỗi bằng chứng phải ghi nguồn (trang SGK, hình, số đo). Phân biệt điều SGK nói và điều em suy đoán.</small>
-<label>Bằng chứng 1 + nguồn</label><textarea id="bc1"></textarea>
-<label>Bằng chứng 2 + nguồn</label><textarea id="bc2"></textarea>
-<label>Bằng chứng 3 + nguồn</label><textarea id="bc3"></textarea>
-<label>Thí nghiệm nhanh với vật liệu: nhận xét</label><textarea id="tn"></textarea>
+<section><h2>Phần 1 – Thám tử bằng chứng (Hoạt động 2)</h2><small>Đọc SGK tr.60–63. Mỗi bằng chứng phải ghi nguồn (trang SGK, hình, số đo). Phân biệt điều SGK nói và điều em suy đoán.</small>
+<label>Địa lí – Lịch sử: điều kiện tự nhiên và xã hội + nguồn</label><textarea id="bc1"></textarea>
+<label>Vật lí: thả giấy, que kem, đất nặn vào nước</label><textarea id="bc2"></textarea>
+<label>Toán: vạch nước 2 – 4 – 6 – 8 cm, tỉ lệ bản vẽ</label><textarea id="bc3"></textarea>
+<label>Công nghệ: buộc dây hay dán băng keo?</label><textarea id="tn"></textarea>
+<h3>Phân tích cơ sở hình thành: mỗi yếu tố đã tác động thế nào?</h3>
+<label>Tự nhiên: đất đai, sông ngòi, khí hậu →</label><textarea id="td1"></textarea>
+<label>Tự nhiên: khoáng sản; hạn hán, lũ lụt →</label><textarea id="td2"></textarea>
+<label>Xã hội: công cụ, sản xuất phát triển (từ Phùng Nguyên đến Đông Sơn) →</label><textarea id="td3"></textarea>
+<label>Xã hội: trị thuỷ, thuỷ lợi, khai hoang, bảo vệ cộng đồng →</label><textarea id="td4"></textarea>
+<label>Vì sao các làng phải liên kết với nhau? Sự liên kết đó dẫn tới điều gì?</label><textarea id="lk"></textarea>
 <label>Tiêu chí thiết kế 1</label><input id="tc1"><label>Tiêu chí thiết kế 2</label><input id="tc2"><label>Tiêu chí thiết kế 3</label><input id="tc3"></section>
 
 <section><h2>Phần 2 – Bản vẽ kĩ sư làng (Hoạt động 3)</h2>
 <label>Phương án A</label><textarea id="pa"></textarea><label>Phương án B</label><textarea id="pb"></textarea>
 <label>Phương án chọn và lí do (đối chiếu tiêu chí)</label><textarea id="chon"></textarea>
 <small>Vẽ bản thiết kế trên giấy ô li (1 ô = 1 cm), chụp ảnh gửi kèm GV. Chỉ dùng bộ vật liệu được phát.</small>
-<div class="row"><div><label>Dự đoán: chịu mực nước (cm)</label><input id="dd1" type="number" inputmode="decimal"></div><div><label>Dự đoán: số đồng xu</label><input id="dd2" type="number" inputmode="numeric"></div></div></section>
+<div class="row"><div><label>Dự đoán: chịu mực nước (cm)</label><input id="dd1" type="number" inputmode="decimal"></div><div><label>Dự đoán: sàn chịu được 5 đồng xu?</label><select id="dd2"><option></option><option>Có</option><option>Không</option></select></div></div></section>
 
-<section><h2>Phần 3 – Nhật kí thử nghiệm (Hoạt động 4)</h2><small>Ghi số liệu thật, kể cả khi nhà ướt hoặc đổ.</small>
+<section><h2>Phần 3 – Nhật kí thử nghiệm (Hoạt động 4)</h2><small>Ghi số liệu thật, kể cả khi nhà ướt hoặc đổ. Đặt 5 đồng xu giữa sàn; dâng nước 2 – 4 – 6 cm; khuấy 10 vòng ở mức 6 cm, thìa không chạm nhà; sau 10 giây xem giấy thấm.</small>
 <table id="tb"><tr><th>Phép thử</th><th>Đối chứng</th><th>Lần 1</th><th>Lần 2</th></tr></table>
-<label>Tình huống rủi ro nhóm nhận</label><input id="rr"><label>Chi tiết đã cải tiến và kết quả thay đổi</label><textarea id="ct"></textarea></section>
+<label>Tình huống rủi ro nhóm bốc được</label><select id="rr"><option></option><option>Thăm 1: lũ lớn – nước dâng thêm 2 cm (đến 8 cm)</option><option>Thăm 2: trú nhờ – thêm 5 đồng xu (tổng 10)</option></select><label>Chi tiết đã cải tiến và kết quả thay đổi</label><textarea id="ct"></textarea></section>
 
 <section><h2>Phần 4 – Đối chiếu và kết luận (Hoạt động 5)</h2>
-<label>Điểm giống / khác giữa thiết kế, kết quả của nhóm và tư liệu SGK (mục 1b, hình trống đồng, mô hình 3D)</label><textarea id="dc"></textarea>
-<label>Kết luận: cư dân Văn Lang – Âu Lạc ở loại nhà nào, làm bằng vật liệu gì, vì sao hợp lí? (dẫn bằng chứng và số liệu)</label><textarea id="kl" style="min-height:110px"></textarea></section>
+<label>Điểm giống / khác giữa thiết kế, kết quả của nhóm và tư liệu (SGK tr.63, hình 7.3 trống đồng Hoàng Hạ, mô hình 3D phỏng dựng)</label><textarea id="dc"></textarea>
+<label>Vùng núi ít ngập, vì sao cư dân vẫn ở nhà sàn? Nêu một giả thuyết (ghi rõ là suy đoán).</label><textarea id="mn"></textarea>
+<label>Kết luận: cư dân Văn Lang – Âu Lạc ở loại nhà nào, làm bằng vật liệu gì, vì sao hợp lí? (dẫn bằng chứng và số liệu; thích ứng lũ là một lí do hợp lí, không phải duy nhất)</label><textarea id="kl" style="min-height:110px"></textarea></section>
 </main>
 <div class="btn"><button id="cp">Sao chép kết quả</button><button class="g" id="rs">Xóa hết</button><span id="msg"></span></div>
 <script>
-var rows=["Nước 2 cm: nơi ở khô?","Nước 4 cm: nơi ở khô?","Nước 6 cm: nơi ở khô?","Nước 8 cm (lũ lớn): nơi ở khô?","Khuấy 10 vòng","Số đồng xu chịu được"];
+var rows=["Nước 2 cm: nơi ở khô?","Nước 4 cm: nơi ở khô?","Nước 6 cm: nơi ở khô?","Khuấy 10 vòng ở 6 cm","Sàn chịu 5 đồng xu","Nước 8 cm (thăm 1)","Sàn chịu 10 đồng xu (thăm 2)"];
 var tb=document.getElementById('tb');
 rows.forEach(function(r,i){var tr=document.createElement('tr');tr.innerHTML='<td>'+r+'</td>';
  for(var j=0;j<3;j++){var td=document.createElement('td');var el;
-  if(i<4){el=document.createElement('select');el.innerHTML='<option></option><option>Khô</option><option>Ướt</option>';}
-  else if(i==4){el=document.createElement('select');el.innerHTML='<option></option><option>Vững</option><option>Nghiêng</option><option>Đổ</option>';}
-  else{el=document.createElement('input');el.type='number';el.inputmode='numeric';}
+  var opt=(i==3||i==4||i==6)?['Vững',i==3?'Nghiêng':'Võng','Đổ']:['Khô','Ướt'];
+  el=document.createElement('select');el.innerHTML='<option></option>'+opt.map(function(x){return '<option>'+x+'</option>'}).join('');
   el.className='tv';el.id='t'+i+'_'+j;td.appendChild(el);tr.appendChild(td);}
  tb.appendChild(tr);});
 var ids=[];document.querySelectorAll('input,textarea,select').forEach(function(e){if(e.id)ids.push(e.id);});
-function save(){try{var o={};ids.forEach(function(i){o[i]=document.getElementById(i).value});localStorage.setItem('phieu_nsc',JSON.stringify(o));}catch(e){}}
-function load(){try{var o=JSON.parse(localStorage.getItem('phieu_nsc')||'{}');ids.forEach(function(i){if(o[i]!==undefined)document.getElementById(i).value=o[i]});}catch(e){}}
+function save(){try{var o={};ids.forEach(function(i){o[i]=document.getElementById(i).value});localStorage.setItem('phieu_nsc2',JSON.stringify(o));}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem('phieu_nsc2')||'{}');ids.forEach(function(i){if(o[i]!==undefined)document.getElementById(i).value=o[i]});}catch(e){}}
 load();document.addEventListener('input',save);document.addEventListener('change',save);
 function v(i){return document.getElementById(i).value.trim()||'(chưa điền)';}
-function out(){var s='PHIẾU HỌC TẬP SỐ – NHÀ SÀN CHỐNG LŨ\nNhóm: '+v('nhom')+' | Lớp: '+v('lop')+'\nThành viên: '+v('tv')+'\n\n[P1] Bằng chứng:\n1) '+v('bc1')+'\n2) '+v('bc2')+'\n3) '+v('bc3')+'\nThí nghiệm nhanh: '+v('tn')+'\nTiêu chí: '+v('tc1')+'; '+v('tc2')+'; '+v('tc3')+'\n\n[P2] A: '+v('pa')+'\nB: '+v('pb')+'\nChọn: '+v('chon')+'\nDự đoán: '+v('dd1')+' cm, '+v('dd2')+' xu\n\n[P3] Thử nghiệm (đối chứng / lần 1 / lần 2):\n';
+function out(){var s='PHIẾU HỌC TẬP SỐ – NHÀ SÀN CHỐNG LŨ\nNhóm: '+v('nhom')+' | Lớp: '+v('lop')+'\nThành viên: '+v('tv')+'\n\n[P1] Bằng chứng:\nĐịa lí–Lịch sử: '+v('bc1')+'\nVật lí: '+v('bc2')+'\nToán: '+v('bc3')+'\nCông nghệ: '+v('tn')+'\nTác động: '+v('td1')+' | '+v('td2')+' | '+v('td3')+' | '+v('td4')+'\nLàng liên kết: '+v('lk')+'\nTiêu chí: '+v('tc1')+'; '+v('tc2')+'; '+v('tc3')+'\n\n[P2] A: '+v('pa')+'\nB: '+v('pb')+'\nChọn: '+v('chon')+'\nDự đoán: '+v('dd1')+' cm; chịu 5 xu: '+v('dd2')+'\n\n[P3] Thử nghiệm (đối chứng / lần 1 / lần 2):\n';
  rows.forEach(function(r,i){s+=r+': '+[0,1,2].map(function(j){return document.getElementById('t'+i+'_'+j).value||'-'}).join(' / ')+'\n';});
- s+='Tình huống: '+v('rr')+'\nCải tiến: '+v('ct')+'\n\n[P4] Đối chiếu: '+v('dc')+'\nKết luận: '+v('kl');return s;}
+ s+='Tình huống: '+v('rr')+'\nCải tiến: '+v('ct')+'\n\n[P4] Đối chiếu: '+v('dc')+'\nGiả thuyết miền núi: '+v('mn')+'\nKết luận: '+v('kl');return s;}
 function say(m){var e=document.getElementById('msg');e.textContent=m;setTimeout(function(){e.textContent=''},3000);}
 document.getElementById('cp').onclick=function(){var s=out();
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){say('Đã sao chép')},fb);}else fb();
