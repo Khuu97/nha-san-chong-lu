@@ -10,10 +10,9 @@ Hạn nộp hồ sơ: **17:00 ngày 30/11/2026**. Ưu tiên: chạy ổn định
 ## 2. Cấu trúc repo
 | Đường dẫn | Vai trò |
 |---|---|
-| `index.html` | Trang 3D mô hình 1 (đã đóng gói, đừng sửa tay) |
+| `index.html` | Trang 3D mô hình 1 (đã đóng gói, không có mã nguồn rời; nếu cần sửa chỉ sửa phần chữ/nút bên ngoài khối script lớn) |
 | `mai-cong.html` | Trang 3D mô hình 2: nhà sàn mái cong + cảnh làng (sinh ra từ `src/mai-cong`) |
 | `src/mai-cong/main.js`, `index.html` | **Mã nguồn để sửa** (three.js). `/*BUNDLE*/` trong index.html là chỗ chèn mã đã đóng gói |
-| `src/nha-san/` | Mã nguồn trang `index.html` |
 | `nha-mai-cong.glb` | Mô hình 3D, các nút (node) tên **cot, san, vach, mai, dodung** (KHÔNG đổi tên: code chọn bộ phận theo tên này) |
 | `phieu.html` | Phiếu học tập số (4 phần, lưu localStorage, nút "Sao chép kết quả") |
 | `Bai-giang_Nha-san-chong-lu.pptx` | Bài giảng; PPT có nút mở `mai-cong.html` và `phieu.html` |
