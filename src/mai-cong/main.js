@@ -34,7 +34,7 @@ function ring(url,list){nap(url,true,(g,m)=>{for(const [x,z,k,ry] of list){const
 ring('canh-doi.glb',[[9.5,-7,2.6,.4],[11,3,2.8,2.1],[-12,3.5,3,1.2],[-12.5,-5.5,2.6,3.4],[-1.5,-12,2.8,5],[8,12,3.2,.9],[-8,12,3,4.2]]);
 ring('canh-nui.glb',[[3,-19,6,.2],[13.5,-14,5.5,1.9],[-14,-15,6.5,4],[-20,-2,6,.8],[19,-3,6.5,2.7],[17,11,5.5,5.1],[-17,12,6,3],[-2,21,6,1.4]]);
 // sông (mặt nước phẳng, địa hình tự che phần bờ)
-const river=new THREE.Mesh(new THREE.PlaneGeometry(40,40,150,150),new THREE.MeshPhongMaterial({color:0x4d9aa6,specular:0xcfeaff,shininess:70,flatShading:true,transparent:true,opacity:.9}));
+const river=new THREE.Mesh(new THREE.PlaneGeometry(40,40,150,150),new THREE.MeshPhongMaterial({color:0x238cc9,specular:0xcfeaff,shininess:70,flatShading:true,transparent:true,opacity:.9}));
 river.rotation.x=-Math.PI/2;river.position.y=G0-.09;S.add(river);
 // bến thuyền gỗ
 const dock=new THREE.Group();dock.position.set(-3.1,G0,1.15);S.add(dock);
@@ -49,7 +49,7 @@ nap('canh-thuyen.glb',false,g=>{g.scale.setScalar(.9);dock.add(g);});
  for(let i=0;i<9;i++){const g=new THREE.Group();for(let j=0;j<5;j++){const b=new THREE.Mesh(ge,mm);b.position.set(j*1.1-2.2+rnd(-.3,.3),rnd(-.15,.3),rnd(-.4,.4));b.scale.set(rnd(.8,1.5),rnd(.4,.75),rnd(.6,1));g.add(b);}
   const a=i/9*Math.PI*2;g.position.set(Math.cos(a)*rnd(24,34),rnd(7,13),Math.sin(a)*rnd(24,34));g.rotation.y=-a+Math.PI/2;S.add(g);swayers.push(g);}}
 // nước lũ
-const water=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshPhongMaterial({color:0x8f6f4a,transparent:true,opacity:.72,shininess:80}));water.rotation.x=-Math.PI/2;water.visible=false;S.add(water);
+const water=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshPhongMaterial({color:0x238cc9,transparent:true,opacity:.72,shininess:80}));water.rotation.x=-Math.PI/2;water.visible=false;S.add(water);
 // nhà sàn (chỉ một nhà)
 const parts={};let sel=null,mode=null,show='ngang',ex=0;
 loader.load('nha-mai-cong.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){const n=o.name in INFO?o.name:(o.parent&&o.parent.name in INFO?o.parent.name:o.name);
