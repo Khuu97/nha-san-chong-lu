@@ -38,7 +38,14 @@ const river=new THREE.Mesh(new THREE.PlaneGeometry(40,40,150,150),new THREE.Mesh
 river.rotation.x=-Math.PI/2;river.position.y=G0-.09;S.add(river);
 // bến thuyền gỗ
 const dock=new THREE.Group();dock.position.set(-3.1,G0,1.15);S.add(dock);
-nap('canh-thuyen.glb',false,g=>{g.scale.setScalar(.9);dock.add(g);});
+const boats=[];
+nap('canh-thuyen.glb',false,(g,m)=>{
+ g.scale.setScalar(.9);dock.add(g);
+ const sections=splitMesh(m,(x,y,z)=>x<.34&&Math.abs(z)>.42?(z<0?'boatA':'boatB'):'dock');
+ for(const [key,mesh] of Object.entries(sections)){
+  if(key!=='dock')boats.push(mesh);
+ }
+});
 // ruộng lúa bên phải
 {const hang=22,cot=30,n=hang*cot*3,geo=new THREE.ConeGeometry(.012,.17,3);geo.translate(0,.085,0);const m=new THREE.InstancedMesh(geo,L(0xffffff),n),o=new THREE.Object3D(),c=new THREE.Color();let k=0;
  for(let r=0;r<hang;r++)for(let q=0;q<cot;q++){const x=3.1+r*.135,z=-1.6+q*.128;c.setHSL(rnd(.17,.24),.65,rnd(.38,.5));
@@ -50,11 +57,57 @@ nap('canh-thuyen.glb',false,g=>{g.scale.setScalar(.9);dock.add(g);});
   const a=i/9*Math.PI*2;g.position.set(Math.cos(a)*rnd(24,34),rnd(7,13),Math.sin(a)*rnd(24,34));g.rotation.y=-a+Math.PI/2;S.add(g);swayers.push(g);}}
 // nước lũ
 const water=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshPhongMaterial({color:0x238cc9,transparent:true,opacity:.72,shininess:80}));water.rotation.x=-Math.PI/2;water.visible=false;S.add(water);
+// Tách các vùng tam giác tại thời điểm tải, giữ nguyên tệp GLB và tên nút.
+function splitMesh(mesh,classify){
+ const geometry=mesh.geometry,p=geometry.attributes.position,index=geometry.index;
+ const groups={};
+ for(let i=0;i<(index?index.count:p.count);i+=3){
+  const a=index?index.getX(i):i,b=index?index.getX(i+1):i+1,c=index?index.getX(i+2):i+2;
+  const key=classify((p.getX(a)+p.getX(b)+p.getX(c))/3,(p.getY(a)+p.getY(b)+p.getY(c))/3,(p.getZ(a)+p.getZ(b)+p.getZ(c))/3,a,b,c);
+  (groups[key]||=[]).push(a,b,c);
+ }
+ const result={};
+ for(const [key,indices] of Object.entries(groups)){
+  const geo=geometry.clone();geo.setIndex(indices);geo.boundingBox=new THREE.Box3();const v=new THREE.Vector3();for(const j of indices)geo.boundingBox.expandByPoint(v.fromBufferAttribute(p,j));
+  const part=new THREE.Mesh(geo,mesh.material.clone());part.name=mesh.name;
+  part.position.copy(mesh.position);part.quaternion.copy(mesh.quaternion);part.scale.copy(mesh.scale);
+  mesh.parent.add(part);result[key]=part;
+ }
+ mesh.removeFromParent();return result;
+}
+function splitLooseObjects(mesh){
+ const g=mesh.geometry,p=g.attributes.position,i=g.index,parent=Array.from({length:p.count},(_,j)=>j);
+ function root(x){while(parent[x]!==x){parent[x]=parent[parent[x]];x=parent[x];}return x;}
+ for(let j=0;j<i.count;j+=3){const a=root(i.getX(j));parent[root(i.getX(j+1))]=a;parent[root(i.getX(j+2))]=a;}
+ return Object.values(splitMesh(mesh,(_x,_y,_z,a)=>root(a)));
+}
 // nhà sàn (chỉ một nhà)
 const parts={};let sel=null,mode=null,show='ngang',ex=0;
-loader.load('nha-mai-cong.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){const n=o.name in INFO?o.name:(o.parent&&o.parent.name in INFO?o.parent.name:o.name);
+const floating=[];
+loader.load('nha-mai-cong.glb',g=>{
+ const meshes=[];g.scene.traverse(o=>{if(o.isMesh)meshes.push(o);});
+ function register(o,n){
   if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals();
-  o.material=VM(false);o.userData.part=n;(parts[n]=parts[n]||[]).push(o);o.userData.p0=o.position.clone();}});
+  o.material=VM(false);o.userData.part=n;(parts[n]=parts[n]||[]).push(o);o.userData.p0=o.position.clone();
+ }
+ for(const o of meshes){
+  const n=o.name in INFO?o.name:o.parent?.name;
+  if(n==='mai'){
+   const p=o.geometry.attributes.position;
+   const normal=o.geometry.attributes.normal;
+   const sections=splitMesh(o,(x,y,z,a,b,c)=>{
+    const nx=normal?Math.abs((normal.getX(a)+normal.getX(b)+normal.getX(c))/3):0;
+    return y<.13&&Math.abs(x)<.69&&z>-.49&&z<.29&&(y<-.035||nx>.6)?'vach':'mai';
+   });
+   for(const [key,part] of Object.entries(sections))register(part,key);
+  }else if(n==='dodung'){
+   for(const part of splitLooseObjects(o)){
+    register(part,n);
+    part.updateWorldMatrix(true,false);const box=part.geometry.boundingBox.clone().applyMatrix4(part.matrixWorld);
+    floating.push({mesh:part,bottom:box.min.y,phase:floating.length*1.7});
+   }
+  }else if(n in INFO)register(o,n);
+ }
   S.add(g.scene);document.getElementById('load').style.display='none';home();applyHash();});
 function view(p,t,fit=1.15){const k=Math.max(1,fit/C.aspect);ctl.target.set(...t);C.position.set(...p).sub(ctl.target).multiplyScalar(k).add(ctl.target);ctl.update();}
 function home(){view([2.35,.95,3.05],[-.35,-.12,0]);}
@@ -86,7 +139,7 @@ document.getElementById('as').onclick=()=>{tach(null);pick(null);home();};
 document.getElementById('home').onclick=home;
 document.getElementById('fs').onclick=()=>{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d);};
 const sl=document.getElementById('w'),wl=document.getElementById('wl');
-sl.oninput=()=>{const cm=+sl.value;water.visible=cm>0;const h=cm/100*0.9;water.position.y=G0+h;
+sl.oninput=()=>{const cm=+sl.value;water.visible=cm>0;const h=cm/100*0.9;water.position.y=G0+h;river.visible=cm===0;
  wl.textContent=cm?('Nước dâng ~'+cm+' cm (tỉ lệ mô hình)'+(h>0.2?': nước chạm sàn!':': sàn vẫn khô')):'Chưa có nước';};
 function applyHash(){const hs=location.hash;if(hs.includes('ex'))tach(hs.includes('exdung')?'dung':'ngang');
  if(hs.includes('water')){sl.value=24;sl.oninput();}if(hs.includes('far'))view([4.8,2.2,5.6],[-.4,-.15,0]);}
@@ -96,6 +149,16 @@ let t=0,cur='ngang';const ck=new THREE.Clock(),zero=[0,0,0];
  const go=mode&&mode===cur?1:0;ex+=(go-ex)*a;if(ex<.02&&cur!==show)cur=show;
  for(const k in parts)for(const m of parts[k]){const o=OFF[cur][k]||zero;m.position.copy(m.userData.p0);m.position.x+=o[0]*ex;m.position.y+=o[1]*ex;m.position.z+=o[2]*ex;}
  {const p=river.geometry.attributes.position;for(let i=0;i<p.count;i++){p.setZ(i,Math.sin(p.getX(i)*5+t*1.5)*.006+Math.sin(p.getY(i)*3.1-t*2)*.007);}p.needsUpdate=true;}
- const lu=water.visible?Math.max(0,water.position.y-river.position.y):0;dock.position.y=G0+lu+Math.sin(t*1.4)*.006;
+ const lu=water.visible?Math.max(0,water.position.y-river.position.y):0;
+ for(const boat of boats)boat.position.y=(lu+Math.sin(t*1.4)*.006)/.9;
+ for(const {mesh,bottom,phase} of floating){
+  const lift=water.visible?Math.max(0,water.position.y-bottom-.035):0;
+  mesh.position.y+=lift;
+  if(lift>0){
+   mesh.position.x+=Math.min(lift,.35)*(.45+.06*Math.sin(t*1.2+phase));
+   mesh.position.z+=Math.min(lift,.35)*.12*Math.sin(t+phase);
+   mesh.position.y+=Math.min(lift,.008)*Math.sin(t*2+phase);
+  }
+ }
  for(const c of swayers){c.position.x+=dt*.25;if(c.position.x>38)c.position.x=-38;}
  ctl.update();S.updateMatrixWorld();placeNote();R.render(S,C);})();
